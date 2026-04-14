@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #c8803f;
+  --primary-container: #ffb77b;
+  --on-primary: #ffffff;
+  
+  --secondary: #0b5345;
+  --secondary-container: #94d3c1;
+  --on-secondary: #ffffff;
+
+  --background: #fcfcfc;
+  --surface: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f7f7f7;
+  --surface-container: #f2f2f2;
+  --surface-container-high: #ebebeb;
+  --surface-container-highest: #e0e0e0;
+  --surface-bright: #ffffff;
+  
+  --on-surface: #131313;
+  --on-surface-variant: #524439;
+  
+  --outline: #a08d80;
+  --outline-variant: #d8c3b4;
+}
+
+.dark {
+  --primary: #ffb77b;
+  --primary-container: #c8803f;
+  --on-primary: #4d2700;
+  
+  --secondary: #94d3c1;
+  --secondary-container: #0b5345;
+  --on-secondary: #00382e;
+
+  --background: #131313;
+  --surface: #131313;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1c1b1b;
+  --surface-container: #201f1f;
+  --surface-container-high: #2a2a2a;
+  --surface-container-highest: #353534;
+  --surface-bright: #393939;
+  
+  --on-surface: #e5e2e1;
+  --on-surface-variant: #d8c3b4;
+  
+  --outline: #a08d80;
+  --outline-variant: #524439;
+}
+
+@theme {
+  --font-headline: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary: var(--on-secondary);
+
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-bright: var(--surface-bright);
+  
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .metallic-glow {
+    background: linear-gradient(135deg, var(--primary-container) 0%, var(--primary) 100%);
+  }
+  
+  .glass-overlay {
+    @apply backdrop-blur-xl bg-surface/70 transition-colors duration-300;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
